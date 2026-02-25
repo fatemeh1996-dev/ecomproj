@@ -42,6 +42,9 @@ INSTALLED_APPS = [
     'core',
     'contact',
     'newsletter',
+    'blog',
+    'product',
+    'ecom_settings'
 ]
 
 MIDDLEWARE = [
