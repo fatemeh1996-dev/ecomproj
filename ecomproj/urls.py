@@ -28,6 +28,8 @@ urlpatterns = [
     path("",include("core.urls")),
     path('contact', include('contact.urls')),
     path("newsletter/", newsletter, name="newsletter"),
+    path('blog/', include('blog.urls')),
+    path('shop/', include('product.urls')),
 
     path('accounts/', include('django.contrib.auth.urls')),  # built-in auth
     # path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),

@@ -22,8 +22,8 @@
       <div>
         <ul id="navbar">
           <li><a  href="{% url 'core:home'%}">Home</a></li>
-          <li><a class="active" href="{% url 'core:shop' %}">Shop</a></li>
-          <li><a href="{% url 'core:blog'%}">Blog</a></li>
+          <li><a class="active" href="{% url 'product:product_list' %}">Shop</a></li>
+          <li><a href="{% url 'blog:blog_list'%}">Blog</a></li>
           <li><a href="{%url 'core:about'%}">About</a></li>
           <li><a href="{% url 'core:contact'%}">Contact</a></li>
           <li>
@@ -45,7 +45,35 @@
       <p>Save more with coupons and up to 70% off!</p>
     </section>
 
-    <section id="product1" class="section-p1">
+<section id="product1" class="section-p1">
+  <div class="pro-container">
+    {% for product in products %}
+      <div class="pro" onclick="window.location.href='{{ product.get_absolute_url }}'">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+        <div class="des">
+          <span>{{ product.brand|default:"Brand" }}</span>
+          <h5>{{ product.name }}</h5>
+          <div class="star">
+            {% for i in "12345" %}
+              {% if forloop.counter <= product.rating|default:4 %}
+                <i class="fa-solid fa-star"></i>
+              {% else %}
+                <i class="fa-regular fa-star"></i>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <h4>${{ product.price }}</h4>
+        </div>
+        <a href="{% url 'product:add_to_cart' product.id %}">
+          <i class="fa-solid fa-cart-shopping cart"></i>
+        </a>
+      </div>
+    {% empty %}
+      <h2>No products found</h2>
+    {% endfor %}
+  </div>
+</section>
+    {% comment %} <section id="product1" class="section-p1">
       <div class="pro-container">
         <div class="pro" onclick="window.location.href = 'sproduct.html'">
           <img src="{% static 'img/products/f1.jpg' %}" alt="" />
@@ -305,7 +333,7 @@
           <a href="#"><i class="fa-solid fa-cart-shopping cart"></i></a>
         </div>
       </div>
-    </section>
+    </section> {% endcomment %}
 
     <section id="pagination" class="section-p1">
       <a href="#">1</a>
@@ -322,8 +350,11 @@
         </p>
       </div>
       <div class="form">
-        <input type="text" placeholder="Your email address" />
-        <button class="normal">Sign Up</button>
+        <form method="POST" action="{% url 'newsletter' %}">
+          {% csrf_token %}
+          <input type="text"name="email" placeholder="Your email address" />
+          <button class="normal">Sign Up</button>
+        </form>
       </div>
     </section>
 

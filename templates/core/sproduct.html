@@ -21,8 +21,8 @@
       <div>
         <ul id="navbar">
           <li><a  href="{% url 'core:home'%}">Home</a></li>
-          <li><a class="active" href="{% url 'core:shop' %}">Shop</a></li>
-          <li><a href="{% url 'core:blog'%}">Blog</a></li>
+          <li><a class="active" href="{% url 'product:product_list' %}">Shop</a></li>
+          <li><a href="{% url 'blog:blog_list'%}">Blog</a></li>
           <li><a href="{%url 'core:about'%}">About</a></li>
           <li><a href="{% url 'core:contact'%}">Contact</a></li>
           <li>
@@ -40,6 +40,28 @@
       </div>
     </section>
     <section id="prodetails" class="section-p1">
+    <div class="single-pro-image">
+        <img src="{{ product.image.url }}" width="100%" id="MainImg" alt="{{ product.name }}">
+        <div class="small-img-group">
+            {% for img in product.images.all %}
+            <div class="small-img-col">
+                <img src="{{ img.image.url }}" width="100%" class="small-img" alt="">
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="single-pro-details">
+        <h6>Home / Product</h6>
+        <h4>{{ product.name }}</h4>
+        <h2>${{ product.price }}</h2>
+        <input type="number" value="1" readonly>
+        <a href="{% url 'product:add_to_cart' product.id %}" class="normal">Add To Cart</a>
+        <h4>Product Details</h4>
+        <span>{{ product.description }}</span>
+    </div>
+</section>
+
+    {% comment %} <section id="prodetails" class="section-p1">
         <div class="single-pro-image">
             <img src="{% static 'img/products/f1.jpg' %}" width="100%" id="MainImg" alt="">
         <div class="small-img-group">
@@ -74,7 +96,7 @@
         <h4>Product Details</h4>
         <span>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas</span>
        </div>
-    </section>
+    </section> {% endcomment %}
            <section id="product1" class="section-p1">
       <h2>Featured Products</h2>
       <p>Summer Collection New Morden Design</p>
